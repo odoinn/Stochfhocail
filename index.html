@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seanfhocail — Irish Proverbs & Stoic Wisdom</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --parchment: #f2e8d5;
+    --parchment-dark: #e8d9bc;
+    --moss: #3d5c3a;
+    --moss-light: #5a7a55;
+    --gold: #c8952a;
+    --gold-light: #e8b84b;
+    --rust: #8b3a1e;
+    --cream: #faf5eb;
+    --shadow: rgba(26,18,8,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--ink);
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(61,92,58,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(139,58,30,0.1) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%231a1208'/%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23ffffff08'/%3E%3Ccircle cx='3' cy='3' r='0.5' fill='%23ffffff05'/%3E%3C/svg%3E");
+    min-height: 100vh;
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+  }
+
+  /* Celtic border ornament */
+  .celtic-top {
+    width: 100%;
+    max-width: 680px;
+    height: 12px;
+    background: linear-gradient(90deg,
+      transparent 0%, var(--gold) 10%, var(--gold-light) 50%, var(--gold) 90%, transparent 100%);
+    margin-bottom: 0;
+    position: relative;
+  }
+  .celtic-top::before, .celtic-top::after {
+    content: '❧';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .celtic-top::before { left: -8px; }
+  .celtic-top::after { right: -8px; transform: translateY(-50%) scaleX(-1); }
+
+  header {
+    width: 100%;
+    max-width: 680px;
+    background: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at top, var(--cream) 0%, var(--parchment) 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='%23c8952a18' stroke-width='1'/%3E%3C/svg%3E");
+    padding: 2.5rem 3rem 2rem;
+    text-align: center;
+    border-left: 4px solid var(--gold);
+    border-right: 4px solid var(--gold);
+    position: relative;
+  }
+
+  .app-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--moss);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  .app-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--rust);
+    font-size: 1rem;
+    margin-top: 0.4rem;
+    opacity: 0.85;
+  }
+
+  .date-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.25rem 1rem;
+    background: var(--moss);
+    color: var(--parchment);
+    font-family: 'IM Fell English', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Nav tabs */
+  .nav {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    border-left: 4px solid var(--gold);
+    border-right: 4px solid var(--gold);
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 0.7rem;
+    background: var(--parchment-dark);
+    border: none;
+    border-bottom: 2px solid var(--gold);
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .nav-btn:hover { background: var(--parchment); }
+  .nav-btn.active {
+    background: var(--parchment);
+    border-bottom: 2px solid var(--rust);
+    color: var(--rust);
+    font-style: italic;
+  }
+
+  /* Main card */
+  .card {
+    width: 100%;
+    max-width: 680px;
+    background: var(--parchment);
+    background-image: radial-gradient(ellipse at bottom right, var(--parchment-dark) 0%, transparent 60%);
+    border-left: 4px solid var(--gold);
+    border-right: 4px solid var(--gold);
+    padding: 3rem 3rem 2.5rem;
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+  .card.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Day display */
+  .day-label {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.9rem;
+    text-align: center;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Proverb display */
+  .proverb-irish {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: var(--moss);
+    text-align: center;
+    line-height: 1.5;
+    padding: 1.5rem;
+    border: 1px solid var(--gold);
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .proverb-irish::before, .proverb-irish::after {
+    content: '✦';
+    color: var(--gold);
+    position: absolute;
+    font-size: 0.7rem;
+  }
+  .proverb-irish::before { top: 6px; left: 8px; }
+  .proverb-irish::after { bottom: 6px; right: 8px; }
+
+  .proverb-english {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--rust);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+  }
+
+  .divider {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    letter-spacing: 0.5rem;
+    margin: 1.5rem 0;
+  }
+
+  /* Stoic section */
+  .stoic-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.75rem;
+    color: var(--moss);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .stoic-quote {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink);
+    padding-left: 1rem;
+    border-left: 2px solid var(--moss-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .stoic-author {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--moss-light);
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stoic-practice {
+    background: rgba(61,92,58,0.08);
+    border: 1px dashed var(--moss-light);
+    padding: 1.2rem 1.5rem;
+    border-radius: 2px;
+  }
+
+  .stoic-practice-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .stoic-practice p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  /* Save button */
+  .save-btn {
+    display: block;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 0.9rem;
+    background: none;
+    border: 2px solid var(--moss);
+    color: var(--moss);
+    font-family: 'IM Fell English', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    transition: all 0.25s;
+  }
+  .save-btn:hover {
+    background: var(--moss);
+    color: var(--parchment);
+  }
+  .save-btn.saved {
+    background: var(--moss);
+    color: var(--parchment);
+  }
+
+  /* Navigation arrows */
+  .proverb-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+
+  .nav-arrow {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .nav-arrow:hover { background: var(--gold); color: var(--ink); }
+  .nav-arrow:disabled { opacity: 0.3; cursor: default; }
+  .nav-arrow:disabled:hover { background: none; color: var(--gold); }
+
+  .proverb-counter {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--rust);
+    font-size: 0.9rem;
+  }
+
+  /* Saved tab */
+  .saved-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--rust);
+    font-size: 1.1rem;
+    opacity: 0.7;
+  }
+
+  .saved-item {
+    border-bottom: 1px solid var(--parchment-dark);
+    padding: 1.5rem 0;
+    animation: fadeIn 0.4s ease;
+  }
+  .saved-item:last-child { border-bottom: none; }
+
+  .saved-item-irish {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--moss);
+    margin-bottom: 0.3rem;
+  }
+
+  .saved-item-english {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--rust);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .saved-item-remove {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-family: 'IM Fell English', serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    letter-spacing: 0.04em;
+  }
+  .saved-item-remove:hover { color: var(--rust); }
+
+  /* Footer ornament */
+  .celtic-bottom {
+    width: 100%;
+    max-width: 680px;
+    height: 12px;
+    background: linear-gradient(90deg,
+      transparent 0%, var(--gold) 10%, var(--gold-light) 50%, var(--gold) 90%, transparent 100%);
+    margin-top: 0;
+  }
+
+  .footer-text {
+    margin-top: 1.5rem;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: rgba(242,232,213,0.35);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  @media (max-width: 500px) {
+    .card, header { padding: 2rem 1.5rem; }
+    .proverb-irish { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="celtic-top"></div>
+
+<header>
+  <div class="app-title">Seanfhocail</div>
+  <div class="app-subtitle">Irish Proverbs & the Stoic Path</div>
+  <div class="date-badge" id="dateBadge"></div>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showTab('today')">Today's Proverb</button>
+  <button class="nav-btn" onclick="showTab('explore')">Explore All</button>
+  <button class="nav-btn" onclick="showTab('saved')">Saved (<span id="savedCount">0</span>)</button>
+</nav>
+
+<!-- TODAY TAB -->
+<div class="card active" id="tab-today">
+  <div class="day-label" id="todayDayLabel">Day 1 of the Year</div>
+
+  <div class="proverb-irish" id="todayIrish"></div>
+  <div class="proverb-english" id="todayEnglish"></div>
+
+  <div class="divider">· · ·</div>
+
+  <div class="stoic-label">Stoic Connection</div>
+  <div class="stoic-quote" id="todayStoicQuote"></div>
+  <div class="stoic-author" id="todayStoicAuthor"></div>
+
+  <div class="stoic-practice">
+    <div class="stoic-practice-label">Today's Practice</div>
+    <p id="todayPractice"></p>
+  </div>
+
+  <button class="save-btn" id="todaySaveBtn" onclick="toggleSaveToday()">☽ Save this proverb</button>
+</div>
+
+<!-- EXPLORE TAB -->
+<div class="card" id="tab-explore">
+  <div class="day-label" id="exploreDayLabel"></div>
+
+  <div class="proverb-irish" id="exploreIrish"></div>
+  <div class="proverb-english" id="exploreEnglish"></div>
+
+  <div class="divider">· · ·</div>
+
+  <div class="stoic-label">Stoic Connection</div>
+  <div class="stoic-quote" id="exploreStoicQuote"></div>
+  <div class="stoic-author" id="exploreStoicAuthor"></div>
+
+  <div class="stoic-practice">
+    <div class="stoic-practice-label">Practice</div>
+    <p id="explorePractice"></p>
+  </div>
+
+  <button class="save-btn" id="exploreSaveBtn" onclick="toggleSaveExplore()">☽ Save this proverb</button>
+
+  <div class="proverb-nav">
+    <button class="nav-arrow" id="prevBtn" onclick="navigate(-1)">← Previous</button>
+    <span class="proverb-counter" id="exploreCounter"></span>
+    <button class="nav-arrow" id="nextBtn" onclick="navigate(1)">Next →</button>
+  </div>
+</div>
+
+<!-- SAVED TAB -->
+<div class="card" id="tab-saved">
+  <div id="savedList"></div>
+</div>
+
+<div class="celtic-bottom"></div>
+<div class="footer-text">Is ar scáth a chéile a mhaireann na daoine — We live in one another's shadow</div>
+
+<script>
+const proverbs = [
+  {
+    irish: "Ní neart go cur le chéile",
+    english: "There is no strength without unity",
+    stoicQuote: "We are made for cooperation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.",
+    stoicAuthor: "— Marcus Aurelius, Meditations",
+    practice: "Today, notice one moment where you tried to manage something alone that would benefit from asking for help. Reach out to one person — not out of weakness, but as an act of Stoic wisdom. Write down what happened."
+  },
+  {
+    irish: "Ar scáth a chéile a mhaireann na daoine",
+    english: "People live in each other's shadow",
+    stoicQuote: "Waste no more time arguing about what a good person should be. Be one.",
+    stoicAuthor: "— Marcus Aurelius, Meditations",
+    practice: "Reflect on one person whose quiet support has shaped you. You may never have fully acknowledged their shadow over your life. Consider how you might honour that debt today — even in a small way."
+  },
+  {
+    irish: "Is maith an scáthán súil carad",
+    english: "A friend's eye is a good mirror",
+    stoicQuote: "Associate with those who will make a better person of you. Welcome those whom you yourself can improve.",
+    stoicAuthor: "— Seneca, Letters to Lucilius",
+    practice: "Ask a trusted friend one question: 'What is one thing I do that holds me back?' Listen without defending yourself. This is the Stoic practice of receiving counsel with an open soul."
+  },
+  {
+    irish: "Mol an óige agus tiocfaidh sí",
+    english: "Praise the young and they will flourish",
+    stoicQuote: "Nothing, to my way of thinking, is a better proof of a well-ordered mind than a person's ability to stop just where they are.",
+    stoicAuthor: "— Seneca, Letters to Lucilius",
+    practice: "Today, offer one specific, sincere compliment to someone younger than you. Not flattery — something you genuinely observed them do well. Notice the effect it has on them, and on you."
+  },
+  {
+    irish: "Ná déan deifir, déan é ceart",
+    english: "Don't rush, do it right",
+    stoicQuote: "Make haste slowly.",
+    stoicAuthor: "— Augustus Caesar (via Suetonius)",
+    practice: "Choose one task today and do it with full attention and no shortcuts. Before you begin, set aside twice the time you think it needs. Observe the difference in the quality of your work — and your mind."
+  },
+  {
+    irish: "Is fearr Gaeilge briste ná Béarla clíste",
+    english: "Broken Irish is better than clever English",
+    stoicQuote: "If you want to improve, be content to be thought foolish and stupid.",
+    stoicAuthor: "— Epictetus, Enchiridion",
+    practice: "Attempt something today in which you risk looking foolish — a new skill, a language, a conversation. The Stoics saw the willingness to be a beginner as a mark of courage. Record what fear arose, and whether you moved through it."
+  },
+  {
+    irish: "Éist le fuaim na habhann agus gheobhaidh tú iasc",
+    english: "Listen to the sound of the river and you will catch fish",
+    stoicQuote: "We have two ears and one mouth so that we can listen twice as much as we speak.",
+    stoicAuthor: "— Epictetus",
+    practice: "In your next important conversation, set an intention to speak less than half the time. Practise the Stoic discipline of attention — listen not to reply, but to truly understand."
+  },
+  {
+    irish: "Ní bhíonn saoi gan locht",
+    english: "Even a wise person is not without fault",
+    stoicQuote: "I am not wise, nor will I ever be. Demand not perfection of me, but progress.",
+    stoicAuthor: "— Seneca, Letters to Lucilius",
+    practice: "Write down one mistake you made recently. Then write what it taught you. The Stoics called this journaling of failures a form of evening review — a daily practice of Marcus Aurelius himself."
+  },
+  {
+    irish: "Giorraíonn beirt bóthar",
+    english: "Two people shorten the road",
+    stoicQuote: "Seek out someone to whom you can make progress alongside — you will never find a better arrangement than this.",
+    stoicAuthor: "— Seneca",
+    practice: "Identify one goal you have been pursuing alone. Consider who might walk that road with you. Today, take one step to invite them in — a message, a question, an honest conversation."
+  },
+  {
+    irish: "Is minic a bhris béal duine a shrón",
+    english: "Many a time a person's mouth broke their nose",
+    stoicQuote: "Better to remain silent and be thought a fool than to speak and to remove all doubt. The wise person guards their tongue.",
+    stoicAuthor: "— Epictetus, Discourses",
+    practice: "Today, before every response in a difficult conversation, pause for three full breaths. The Stoics called this the pause between stimulus and response the space of freedom. Practice living in that space."
+  },
+  {
+    irish: "Bíonn gach duine go lách go dtéann bó ina gharraí",
+    english: "Everyone is good-natured until a cow gets into their garden",
+    stoicQuote: "It is not things that disturb us, but our judgements about things.",
+    stoicAuthor: "— Epictetus, Enchiridion",
+    practice: "Recall a recent moment when you felt suddenly irritated. Write it down: what was the event, and what was your judgement about it? The Stoics teach that the irritation lives in the judgement, not the event. Can you rewrite your judgement?"
+  },
+  {
+    irish: "An rud is annamh is iontach",
+    english: "What is seldom is wonderful",
+    stoicQuote: "He is a wise person who does not grieve for the things which he has not, but rejoices for those which he has.",
+    stoicAuthor: "— Epictetus",
+    practice: "Practise negative visualisation today — one of the core Stoic exercises. Choose something ordinary in your life and imagine, vividly, what your day would look like without it. Then return to the present and feel the gratitude that arises."
+  },
+  {
+    irish: "Ná bris do loirgín ar stól nach bhfuil i do shlí",
+    english: "Don't break your shin on a stool that is not in your way",
+    stoicQuote: "Of things, some are in our power and some are not. In our power are opinion, motivation, desire, aversion. Not in our power are body, reputation, command, and ownership.",
+    stoicAuthor: "— Epictetus, Enchiridion",
+    practice: "Make a two-column list: things worrying you that are in your control, and things that are not. Draw a line under the second column. The Stoic practice is to work vigorously on column one and release column two completely."
+  },
+  {
+    irish: "Tús maith leath na hoibre",
+    english: "A good start is half the work",
+    stoicQuote: "Begin at once to live, and count each separate day as a separate life.",
+    stoicAuthor: "— Seneca, Letters to Lucilius",
+    practice: "Tomorrow morning, before you open your phone, spend five minutes in Stoic morning meditation: what kind of person do you want to be today? What virtues will you try to embody? Set one clear intention and return to it throughout the day."
+  },
+  {
+    irish: "Is fearr rith maith ná drochsheasamh",
+    english: "A good run is better than a bad stand",
+    stoicQuote: "The wise person does everything for a reason, yet is not bound to it. They retreat when wisdom demands — not from fear, but from judgement.",
+    stoicAuthor: "— Seneca",
+    practice: "Is there a situation in your life where you are standing firm out of pride rather than principle? The Stoics distinguished between perseverance and stubbornness. Reflect honestly on this distinction today."
+  },
+  {
+    irish: "Ní féidir an dá thrá a fhreastal",
+    english: "You cannot serve two shores",
+    stoicQuote: "To be everywhere is to be nowhere. Those who spend their life rushing from one place to another find no peace in either.",
+    stoicAuthor: "— Seneca, Letters to Lucilius",
+    practice: "Identify one area of your life where you are currently trying to serve two opposing goals. The Stoics prized clarity of purpose above all. What would happen if you chose one, fully, today?"
+  },
+  {
+    irish: "Castar na daoine ar a chéile ach ní castar na cnoic",
+    english: "People meet but hills do not",
+    stoicQuote: "Treat every person you meet as if you may never see them again. Give what you have freely, for no one is promised a return journey.",
+    stoicAuthor: "— Marcus Aurelius, Meditations (paraphrase)",
+    practice: "Bring Memento Mori — the Stoic contemplation of mortality — into one conversation today. Greet someone as though it matters that you met. Be fully present. Notice what changes in how you listen."
+  },
+  {
+    irish: "Is teann gach madra ar a thairseach féin",
+    english: "Every dog is bold on his own doorstep",
+    stoicQuote: "It is impossible that happiness should reside in what we have and not in what we are.",
+    stoicAuthor: "— Epictetus",
+    practice: "Where do you perform courage only in the comfort of your own territory? Identify one context where you hold back in a way you would not on your own ground. Today, take one small step outside your doorstep."
+  },
+  {
+    irish: "Ní hé lá na gaoithe lá na scolb",
+    english: "The windy day is not the day for thatching",
+    stoicQuote: "Confine yourself to the present. Attend to what the moment demands, and do not let a disordered time disorder your action.",
+    stoicAuthor: "— Marcus Aurelius, Meditations",
+    practice: "Review your to-do list. Are there tasks you are attempting in conditions that make them harder than they need to be? The Stoic art of timing — Kairos — is as important as effort. Reschedule one task for its right moment."
+  },
+  {
+    irish: "Aithníonn ciaróg ciaróg eile",
+    english: "A beetle recognises another beetle",
+    stoicQuote: "A person's character is their fate.",
+    stoicAuthor: "— Heraclitus (adopted by Stoic tradition)",
+    practice: "Notice who you are drawn to today — and who you seem to repel. The Stoics believed our character acts as a kind of gravity, attracting what resembles us. Reflect: what does your current circle of relationships say about who you are becoming?"
+  },
+];
+
+// State
+let currentExploreIndex = 0;
+let savedProverbs = JSON.parse(localStorage.getItem('seanfhocail_saved') || '[]');
+
+// Get today's proverb (deterministic by day of year)
+function getDayOfYear() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const diff = now - start;
+  const oneDay = 1000 * 60 * 60 * 24;
+  return Math.floor(diff / oneDay);
+}
+
+const todayIndex = getDayOfYear() % proverbs.length;
+
+function init() {
+  // Date badge
+  const now = new Date();
+  document.getElementById('dateBadge').textContent =
+    now.toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  // Today tab
+  const today = proverbs[todayIndex];
+  document.getElementById('todayDayLabel').textContent = `Day ${todayIndex + 1} • Proverb of the Day`;
+  document.getElementById('todayIrish').textContent = today.irish;
+  document.getElementById('todayEnglish').textContent = today.english;
+  document.getElementById('todayStoicQuote').textContent = `"${today.stoicQuote}"`;
+  document.getElementById('todayStoicAuthor').textContent = today.stoicAuthor;
+  document.getElementById('todayPractice').textContent = today.practice;
+  updateTodaySaveBtn();
+
+  // Explore tab — start at today
+  currentExploreIndex = todayIndex;
+  renderExplore();
+  renderSaved();
+  updateSavedCount();
+}
+
+function renderExplore() {
+  const p = proverbs[currentExploreIndex];
+  document.getElementById('exploreDayLabel').textContent = `Proverb ${currentExploreIndex + 1} of ${proverbs.length}`;
+  document.getElementById('exploreIrish').textContent = p.irish;
+  document.getElementById('exploreEnglish').textContent = p.english;
+  document.getElementById('exploreStoicQuote').textContent = `"${p.stoicQuote}"`;
+  document.getElementById('exploreStoicAuthor').textContent = p.stoicAuthor;
+  document.getElementById('explorePractice').textContent = p.practice;
+  document.getElementById('exploreCounter').textContent = `${currentExploreIndex + 1} / ${proverbs.length}`;
+  document.getElementById('prevBtn').disabled = currentExploreIndex === 0;
+  document.getElementById('nextBtn').disabled = currentExploreIndex === proverbs.length - 1;
+  updateExploreSaveBtn();
+}
+
+function navigate(dir) {
+  currentExploreIndex = Math.max(0, Math.min(proverbs.length - 1, currentExploreIndex + dir));
+  renderExplore();
+}
+
+function isSaved(index) {
+  return savedProverbs.includes(index);
+}
+
+function toggleSaveToday() {
+  toggleSave(todayIndex);
+  updateTodaySaveBtn();
+  if (currentExploreIndex === todayIndex) updateExploreSaveBtn();
+  renderSaved();
+  updateSavedCount();
+}
+
+function toggleSaveExplore() {
+  toggleSave(currentExploreIndex);
+  updateExploreSaveBtn();
+  if (currentExploreIndex === todayIndex) updateTodaySaveBtn();
+  renderSaved();
+  updateSavedCount();
+}
+
+function toggleSave(index) {
+  if (isSaved(index)) {
+    savedProverbs = savedProverbs.filter(i => i !== index);
+  } else {
+    savedProverbs.push(index);
+  }
+  localStorage.setItem('seanfhocail_saved', JSON.stringify(savedProverbs));
+}
+
+function updateTodaySaveBtn() {
+  const btn = document.getElementById('todaySaveBtn');
+  if (isSaved(todayIndex)) {
+    btn.textContent = '✦ Saved to your collection';
+    btn.classList.add('saved');
+  } else {
+    btn.textContent = '☽ Save this proverb';
+    btn.classList.remove('saved');
+  }
+}
+
+function updateExploreSaveBtn() {
+  const btn = document.getElementById('exploreSaveBtn');
+  if (isSaved(currentExploreIndex)) {
+    btn.textContent = '✦ Saved to your collection';
+    btn.classList.add('saved');
+  } else {
+    btn.textContent = '☽ Save this proverb';
+    btn.classList.remove('saved');
+  }
+}
+
+function renderSaved() {
+  const list = document.getElementById('savedList');
+  if (savedProverbs.length === 0) {
+    list.innerHTML = '<div class="saved-empty">Your saved proverbs will appear here.<br>Begin collecting wisdom.</div>';
+    return;
+  }
+  list.innerHTML = savedProverbs.map(i => {
+    const p = proverbs[i];
+    return `
+      <div class="saved-item">
+        <div class="saved-item-irish">${p.irish}</div>
+        <div class="saved-item-english">${p.english}</div>
+        <button class="saved-item-remove" onclick="removeFromSaved(${i})">Remove</button>
+      </div>`;
+  }).join('');
+}
+
+function removeFromSaved(index) {
+  savedProverbs = savedProverbs.filter(i => i !== index);
+  localStorage.setItem('seanfhocail_saved', JSON.stringify(savedProverbs));
+  renderSaved();
+  updateSavedCount();
+  updateTodaySaveBtn();
+  updateExploreSaveBtn();
+}
+
+function updateSavedCount() {
+  document.getElementById('savedCount').textContent = savedProverbs.length;
+}
+
+function showTab(name) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+init();
+</script>
+</body>
+</html>
